@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preçário | Aura Pilates Studio</title>
+  <meta name="description" content="Aulas de Reformer, Mat Pilates, Barre e aulas privadas no Aura Pilates Studio. Horários e modalidades de pilates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Bootstrap 5 (incluído no template) -->
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <!-- CSS GLOBAL: comum a todas as páginas -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- CSS DOCUMENT: estilos só desta página -->
+  <style>
+    .class-card .media { aspect-ratio: 4 / 3; }
+    .class-card h3 { font-size: 1.6rem; }
+    .timetable thead th { background: var(--creme); }
+    .tt-time { color: var(--bordo); }
+    .spots.ok { color: var(--bordo); }
+    .price-card.popular { background: var(--bordo); border-color: var(--bordo); }
+    .popular-tag { background: var(--rosa); color: var(--bordo); }
+  </style>
+</head>
+<body>
+  <!-- ================= NAVEGAÇÃO (comum a todas as páginas) ================= -->
+  <nav class="navbar navbar-expand-lg navbar-aura fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="img/logo-aura.png" alt="Aura Pilates Studio — página inicial"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="aulas.html">Aulas</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="precario.html">Preçário</a></li>
+        </ul>
+        <a class="btn btn-bordo ms-lg-4" href="marcar.html">Marcar aula</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Aulas</li>
+        </ol>
+      </nav>
+      <h1>As nossas <span class="em">aulas</span></h1>
+      <p>Reformer, Mat, Barre ou uma aula só para ti. Escolhe por onde começar.</p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero"><div class="container"><span class="eyebrow">Aura Pilates Studio</span><h1>O nosso <span class="em">preçário</span></h1><p>Escolhe o plano que combina com o teu ritmo.</p></div></section>
+    <!-- ================= PREÇOS ================= -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow centered">Preços</span>
+          <h2 class="section-title">Pratica <span class="em">à tua maneira</span></h2>
+          <p class="section-sub">Sem fidelização. Aparece quando der jeito ou faz do pilates um hábito.</p>
+        </div>
+        <div class="price-grid">
+          <div class="price-card">
+            <h3>Aula avulsa</h3>
+            <p class="plan-desc">Uma aula de Mat ou Barre, sem compromisso.</p>
+            <div class="price"><span class="amount">15</span><span class="cur">€</span></div>
+            <div class="price-per">por aula (Reformer: 22€)</div>
+            <ul class="price-features">
+              <li><i class="bi bi-check2"></i> Qualquer aula do horário</li>
+              <li><i class="bi bi-check2"></i> Tapete e acessórios incluídos</li>
+            </ul>
+            <a class="btn btn-outline-bordo" href="marcar.html">Marcar</a>
+          </div>
+          <div class="price-card">
+            <h3>Pack 10 aulas</h3>
+            <p class="plan-desc">Dez aulas para usar em três meses.</p>
+            <div class="price"><span class="amount">160</span><span class="cur">€</span></div>
+            <div class="price-per">16€ por aula</div>
+            <ul class="price-features">
+              <li><i class="bi bi-check2"></i> Válido 3 meses</li>
+              <li><i class="bi bi-check2"></i> Partilhável com uma amiga</li>
+            </ul>
+            <a class="btn btn-outline-bordo" href="marcar.html">Comprar pack</a>
+          </div>
+          <div class="price-card popular">
+            <span class="popular-tag">Mais escolhido</span>
+            <h3>Ilimitado</h3>
+            <p class="plan-desc">Todas as aulas de grupo, todos os dias.</p>
+            <div class="price"><span class="amount">109</span><span class="cur">€</span></div>
+            <div class="price-per">por mês, cancelas quando quiseres</div>
+            <ul class="price-features">
+              <li><i class="bi bi-check2"></i> Reformer, Mat e Barre</li>
+              <li><i class="bi bi-check2"></i> 1 convite por mês</li>
+              <li><i class="bi bi-check2"></i> 10% nas aulas privadas</li>
+            </ul>
+            <a class="btn btn-bordo" href="marcar.html">Começar</a>
+          </div>
+          <div class="price-card">
+            <h3>Aula privada</h3>
+            <p class="plan-desc">Uma sessão individual, à tua medida.</p>
+            <div class="price"><span class="amount">45</span><span class="cur">€</span></div>
+            <div class="price-per">por sessão de 55 min</div>
+            <ul class="price-features">
+              <li><i class="bi bi-check2"></i> Plano personalizado</li>
+              <li><i class="bi bi-check2"></i> Ideal para lesões</li>
+            </ul>
+            <a class="btn btn-outline-bordo" href="marcar.html">Marcar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ================= RODAPÉ (comum a todas as páginas) ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="img/logo-aura-claro.png" alt="Aura Pilates Studio" style="height: 64px; width: auto;"></a>
+          <p class="footer-about">Estúdio boutique de pilates em Aveiro. Reformer, Mat e Barre em turmas pequenas, ao ritmo de cada corpo.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Pratica</h4>
+          <ul>
+            <li><a href="aulas.html">Tipos de aula</a></li>
+            <li><a href="aulas.html#horario">Horário semanal</a></li>
+            <li><a href="precario.html#planos">Preços</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Estúdio</h4>
+          <ul>
+            <li><a href="sobre.html">A nossa filosofia</a></li>
+            <li><a href="sobre.html#equipa">Equipa</a></li>
+            <li><a href="sobre.html#galeria">Galeria</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contactos</h4>
+          <ul>
+            <li>Rua das Marinhas, 12, Aveiro</li>
+            <li><a href="tel:+351234000000">234 000 000</a></li>
+            <li><a href="mailto:ola@aurapilates.pt">ola@aurapilates.pt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Pilates Studio · Projeto académico de Programação Web. Template base: Lotus (uiCookies), Bootstrap 5.</p>
+        <p><a href="#">Voltar ao topo ↑</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  
+</body>
+</html>

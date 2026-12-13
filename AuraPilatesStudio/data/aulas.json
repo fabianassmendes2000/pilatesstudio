@@ -1,0 +1,101 @@
+[
+  {
+    "id": "reformer-flow",
+    "nome": "Reformer Flow",
+    "categoria": "Reformer",
+    "descricao": "Sequências fluidas no reformer para fortalecer, alongar e alinhar o corpo inteiro.",
+    "descricaoLonga": "Sequências fluidas no reformer, a máquina de pilates com molas que dão resistência e apoio ao mesmo tempo. Trabalhamos força, mobilidade e alinhamento do corpo inteiro, sempre ligados à respiração.",
+    "imagem": "img/aula-reformer.jpg",
+    "alt": "Reformers de madeira com estofo rosa",
+    "nivel": "Todos os níveis",
+    "duracao": 50,
+    "instrutora": "Carolina Matos",
+    "preco": 22,
+    "vagas": 6,
+    "beneficios": [
+      "Fortalece o core e a postura",
+      "Melhora a flexibilidade",
+      "Sem impacto nas articulações",
+      "Alivia tensões nas costas"
+    ],
+    "horarios": [
+      "Seg 7:30",
+      "Seg 19:45",
+      "Ter 18:00",
+      "Qua 7:30",
+      "Qui 19:30",
+      "Sex 7:30",
+      "Sáb 9:30"
+    ]
+  },
+  {
+    "id": "mat-essencial",
+    "nome": "Mat Essencial",
+    "categoria": "Mat",
+    "descricao": "O pilates clássico no tapete, com foco no core, na postura e na respiração.",
+    "descricaoLonga": "Aula de pilates no tapete para melhorar a consciência corporal, fortalecer o centro do corpo e trabalhar a postura e a respiração.",
+    "imagem": "img/aula-mat.jpg",
+    "alt": "Aluna sentada num tapete de pilates",
+    "nivel": "Iniciação",
+    "duracao": 55,
+    "instrutora": "Beatriz Lopes",
+    "preco": 15,
+    "vagas": 10,
+    "beneficios": [
+      "Fortalece os músculos abdominais",
+      "Melhora a postura",
+      "Desenvolve o equilíbrio"
+    ],
+    "horarios": [
+      "Seg 12:30",
+      "Qua 18:00",
+      "Sex 12:30"
+    ]
+  },
+  {
+    "id": "barre-sculpt",
+    "nome": "Barre Sculpt",
+    "categoria": "Barre",
+    "descricao": "Pilates, ballet e tonificação ao ritmo da música. Pernas, glúteos e muita energia.",
+    "descricaoLonga": "Uma aula dinâmica que combina movimentos de pilates, ballet e exercícios de tonificação ao ritmo da música.",
+    "imagem": "img/aula-barre.jpg",
+    "alt": "Alunas a treinar em tapetes cor-de-rosa",
+    "nivel": "Intermédio",
+    "duracao": 45,
+    "instrutora": "Beatriz Lopes",
+    "preco": 15,
+    "vagas": 10,
+    "beneficios": [
+      "Tonifica pernas e glúteos",
+      "Trabalha o equilíbrio",
+      "Desenvolve resistência muscular"
+    ],
+    "horarios": [
+      "Ter 19:30",
+      "Qui 18:00",
+      "Sáb 11:00"
+    ]
+  },
+  {
+    "id": "privada",
+    "nome": "Aula Privada",
+    "categoria": "Privada",
+    "descricao": "Uma aula só para ti, planeada à medida dos teus objetivos, lesões ou fase de vida.",
+    "descricaoLonga": "Sessão individual adaptada aos teus objetivos, experiência e necessidades, com acompanhamento próximo da instrutora.",
+    "imagem": "img/aula-privada.jpg",
+    "alt": "Aluna a alongar-se num estúdio",
+    "nivel": "Personalizado",
+    "duracao": 55,
+    "instrutora": "Sofia Pereira",
+    "preco": 45,
+    "vagas": 1,
+    "beneficios": [
+      "Acompanhamento individual",
+      "Exercícios personalizados",
+      "Progressão ao teu ritmo"
+    ],
+    "horarios": [
+      "Por marcação"
+    ]
+  }
+]

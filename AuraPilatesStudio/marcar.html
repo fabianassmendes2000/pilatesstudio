@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcar aula | Aura Pilates Studio</title>
+  <meta name="description" content="Marca a tua primeira aula grátis no Aura Pilates Studio, em Aveiro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Bootstrap 5 (incluído no template) -->
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <!-- CSS GLOBAL: comum a todas as páginas -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- CSS DOCUMENT: estilos só desta página -->
+  <style>
+    .beginner { padding-top: calc(var(--nav-h) + 4rem); }
+    .beginner .eyebrow { color: var(--rosa); }
+    .beginner .eyebrow::before { background: var(--rosa); }
+    .beginner ul.perks i { color: var(--rosa); }
+    .trial-form { background: var(--creme-claro); }
+    .contact-lines i { color: var(--bordo); font-size: 1.2rem; }
+    .hours-list li .day { color: var(--tinta); }
+  </style>
+</head>
+<body>
+  <!-- ================= NAVEGAÇÃO (comum a todas as páginas) ================= -->
+  <nav class="navbar navbar-expand-lg navbar-aura fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="img/logo-aura.png" alt="Aura Pilates Studio — página inicial"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="aulas.html">Aulas</a></li>
+          <li class="nav-item"><a class="nav-link" href="precario.html">Preçário</a></li>
+        </ul>
+        <a class="btn btn-bordo ms-lg-4" href="marcar.html">Marcar aula</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= FORMULÁRIO DE MARCAÇÃO ================= -->
+    <section class="section beginner" id="marcar">
+      <div class="container">
+        <div class="beginner-grid">
+          <div class="beginner-copy">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb" style="--bs-breadcrumb-divider-color: var(--rosa);">
+                <li class="breadcrumb-item"><a href="index.html" style="color: var(--creme);">Início</a></li>
+                <li class="breadcrumb-item active" aria-current="page" style="color: var(--rosa);">Marcar aula</li>
+              </ol>
+            </nav>
+            <span class="eyebrow">Primeira vez?</span>
+            <h2>Marca a tua aula, <span class="em">a primeira é grátis</span></h2>
+            <p>Nunca fizeste pilates? Ótimo: a maior parte da nossa comunidade começou exatamente aí. Preenche o formulário e entramos em contacto para confirmar o dia e a hora.</p>
+            <ul class="perks">
+              <li><i class="bi bi-check2-circle"></i> Primeira aula de grupo gratuita</li>
+              <li><i class="bi bi-check2-circle"></i> 10 minutos de conversa com a instrutora</li>
+              <li><i class="bi bi-check2-circle"></i> Tapetes, acessórios e toalhas incluídos</li>
+            </ul>
+          </div>
+
+          <div>
+            <!-- Formulário com validação HTML5 (required, type, pattern, min, maxlength...).
+                 Na Parte II os valores passam a ser guardados em JSON no localStorage. -->
+            <form class="trial-form" id="form-marcacao" action="marcar.html" method="get">
+              <h3>Pedido de marcação</h3>
+              <p class="fm-sub">Os campos com * são obrigatórios.</p>
+
+              <div class="row g-3">
+                <div class="col-12 field">
+                  <label for="nome">Nome completo *</label>
+                  <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Ana Costa" required minlength="3" maxlength="60">
+                  <span class="err">Escreve o teu nome (mínimo 3 letras).</span>
+                </div>
+                <div class="col-md-6 field">
+                  <label for="email">Email *</label>
+                  <input type="email" id="email" name="email" autocomplete="email" placeholder="ana@exemplo.pt" required>
+                  <span class="err">Indica um email válido.</span>
+                </div>
+                <div class="col-md-6 field">
+                  <label for="telemovel">Telemóvel *</label>
+                  <input type="tel" id="telemovel" name="telemovel" autocomplete="tel" placeholder="912345678" required pattern="9[1236][0-9]{7}" title="Número português com 9 dígitos, começado por 91, 92, 93 ou 96">
+                  <span class="err">Número com 9 dígitos, começado por 91, 92, 93 ou 96.</span>
+                </div>
+                <div class="col-md-6 field">
+                  <label for="aula">Aula *</label>
+                  <select id="aula" name="aula" required>
+                    <option value="">Escolhe uma aula…</option>
+                    <option value="reformer-flow">Reformer Flow</option>
+                    <option value="mat-essencial">Mat Essencial</option>
+                    <option value="barre-sculpt">Barre Sculpt</option>
+                    <option value="privada">Aula Privada</option>
+                  </select>
+                  <span class="err">Escolhe uma aula.</span>
+                </div>
+                <div class="col-md-6 field">
+                  <label for="data">Data preferida *</label>
+                  <input type="date" id="data" name="data" required>
+                  <span class="err">Escolhe uma data entre amanhã e junho de 2027.</span>
+                </div>
+                <div class="col-md-6 field">
+                  <label for="periodo">Período do dia</label>
+                  <select id="periodo" name="periodo">
+                    <option value="manha">Manhã</option>
+                    <option value="almoco">Hora de almoço</option>
+                    <option value="fim-tarde" selected>Fim de tarde</option>
+                  </select>
+                </div>
+                <div class="col-md-6 field">
+                  <label for="pessoas">Número de pessoas</label>
+                  <input type="number" id="pessoas" name="pessoas" value="1" min="1" max="3" step="1">
+                  <span class="err">Entre 1 e 3 pessoas por marcação.</span>
+                </div>
+                <div class="col-12">
+                  <fieldset>
+                    <legend>Experiência em pilates *</legend>
+                    <div class="opcoes">
+                      <div class="form-check"><input class="form-check-input" type="radio" name="experiencia" id="exp-nenhuma" value="nenhuma" required><label class="form-check-label" for="exp-nenhuma">Nenhuma</label></div>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="experiencia" id="exp-alguma" value="alguma"><label class="form-check-label" for="exp-alguma">Alguma</label></div>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="experiencia" id="exp-regular" value="regular"><label class="form-check-label" for="exp-regular">Pratico regularmente</label></div>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="col-12 field">
+                  <label for="mensagem">Alguma lesão ou objetivo que devamos saber?</label>
+                  <textarea id="mensagem" name="mensagem" rows="3" maxlength="300" placeholder="Opcional (máx. 300 caracteres)"></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="termos" name="termos" required>
+                    <label class="form-check-label small" for="termos">Aceito que a Aura use estes dados apenas para tratar da marcação. *</label>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-bordo btn-lg w-100 justify-content-center mt-4">Enviar pedido <i class="bi bi-send"></i></button>
+              <p class="form-note text-center">Respondemos em menos de 24 horas.</p>
+              <!-- Na Parte II aparece aqui a mensagem de confirmação -->
+              <div id="mensagem-confirmacao" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOCALIZAÇÃO E HORÁRIO ================= -->
+    <section class="section" id="visita">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Visita-nos</span>
+          <h2 class="section-title">Vem <span class="em">respirar</span> connosco</h2>
+        </div>
+        <div class="location-grid">
+          <div class="location-info">
+            <ul class="hours-list">
+              <li><span class="day">Segunda a sexta</span><span class="time">7:00 – 21:00</span></li>
+              <li><span class="day">Sábado</span><span class="time">9:00 – 13:00</span></li>
+              <li><span class="day">Domingo</span><span class="time">Fechado</span></li>
+            </ul>
+            <div class="contact-lines">
+              <span><i class="bi bi-geo-alt"></i> Rua das Marinhas, 12, 3800-000 Aveiro</span>
+              <a href="tel:+351234000000"><i class="bi bi-telephone"></i> 234 000 000</a>
+              <a href="mailto:ola@aurapilates.pt"><i class="bi bi-envelope"></i> ola@aurapilates.pt</a>
+            </div>
+          </div>
+          <!-- Mapa (conteúdo multimédia incorporado) -->
+          <iframe class="mapa" title="Mapa com a localização do estúdio em Aveiro" loading="lazy"
+                  src="https://maps.google.com/maps?q=Aveiro,%20Portugal&z=14&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <!-- ================= RODAPÉ (comum a todas as páginas) ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="img/logo-aura-claro.png" alt="Aura Pilates Studio" style="height: 64px; width: auto;"></a>
+          <p class="footer-about">Estúdio boutique de pilates em Aveiro. Reformer, Mat e Barre em turmas pequenas, ao ritmo de cada corpo.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Pratica</h4>
+          <ul>
+            <li><a href="aulas.html">Tipos de aula</a></li>
+            <li><a href="aulas.html#horario">Horário semanal</a></li>
+            <li><a href="precario.html#planos">Preços</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Estúdio</h4>
+          <ul>
+            <li><a href="sobre.html">A nossa filosofia</a></li>
+            <li><a href="sobre.html#equipa">Equipa</a></li>
+            <li><a href="sobre.html#galeria">Galeria</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contactos</h4>
+          <ul>
+            <li>Rua das Marinhas, 12, Aveiro</li>
+            <li><a href="tel:+351234000000">234 000 000</a></li>
+            <li><a href="mailto:ola@aurapilates.pt">ola@aurapilates.pt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Pilates Studio · Projeto académico de Programação Web. Template base: Lotus (uiCookies), Bootstrap 5.</p>
+        <p><a href="#">Voltar ao topo ↑</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/marcacao.js"></script>
+</body>
+</html>

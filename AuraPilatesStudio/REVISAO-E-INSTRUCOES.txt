@@ -1,0 +1,20 @@
+AURA PILATES STUDIO — REVISÃO TÉCNICA
+
+Esta pasta contém a Parte I reorganizada e corrigida para abrir com os caminhos de CSS, Bootstrap e imagens esperados pelos HTML.
+
+CORREÇÃO EFETUADA:
+- Reconstruída a estrutura de pastas css/, css/vendor/, js/vendor/ e img/.
+- Substituído o elemento de vídeo que apontava para video/aura-estudio.mp4 (não fornecido) por imagem de apresentação existente.
+- Mantidos os HTML, estilos e componentes Bootstrap do grupo.
+
+VERIFICAÇÃO FACE AO ENUNCIADO:
+- Parte I: cinco páginas, menu comum, CSS, Bootstrap, listagem, detalhe e formulário HTML5 presentes.
+- Parte II: NÃO CONCLUÍDA. Faltam o JSON das aulas, listagem e detalhe por fetch, interações JavaScript, tratamento do formulário e armazenamento no localStorage, e tratamento de erros.
+- O formulário atual continua com action=marcar.html e method=get; não grava marcações.
+- Os filtros e a seleção de aula são ainda elementos estáticos.
+- Os ícones Bootstrap e fontes Google dependem de ligação à internet.
+
+COMO ABRIR:
+Abra index.html para ver a Parte I. Para desenvolver/testar fetch com JSON na Parte II, utilize um servidor local (por exemplo Live Server do VS Code).
+
+IMPORTANTE: O enunciado estabelece IA CONDICIONADA. A arquitetura e a lógica central da Parte II devem ser desenvolvidas pelo grupo; esta revisão não as gera em seu lugar. Registar o apoio técnico da IA na declaração do trabalho.

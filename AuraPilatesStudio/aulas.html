@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aulas | Aura Pilates Studio</title>
+  <meta name="description" content="Aulas de Reformer, Mat Pilates, Barre e aulas privadas no Aura Pilates Studio. Horários e modalidades de pilates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Bootstrap 5 (incluído no template) -->
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <!-- CSS GLOBAL: comum a todas as páginas -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- CSS DOCUMENT: estilos só desta página -->
+  <style>
+    .class-card .media { aspect-ratio: 4 / 3; }
+    .class-card h3 { font-size: 1.6rem; }
+    .timetable thead th { background: var(--creme); }
+    .tt-time { color: var(--bordo); }
+    .spots.ok { color: var(--bordo); }
+    .price-card.popular { background: var(--bordo); border-color: var(--bordo); }
+    .popular-tag { background: var(--rosa); color: var(--bordo); }
+  </style>
+</head>
+<body>
+  <!-- ================= NAVEGAÇÃO (comum a todas as páginas) ================= -->
+  <nav class="navbar navbar-expand-lg navbar-aura fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="img/logo-aura.png" alt="Aura Pilates Studio — página inicial"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="aulas.html">Aulas</a></li>
+          <li class="nav-item"><a class="nav-link" href="precario.html">Preçário</a></li>
+        </ul>
+        <a class="btn btn-bordo ms-lg-4" href="marcar.html">Marcar aula</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Aulas</li>
+        </ol>
+      </nav>
+      <h1>As nossas <span class="em">aulas</span></h1>
+      <p>Reformer, Mat, Barre ou uma aula só para ti. Escolhe por onde começar.</p>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= LISTAGEM DE AULAS ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
+          <div>
+            <span class="eyebrow">Tipos de aula</span>
+            <h2 class="section-title mb-0">Encontra a <span class="em">tua</span> aula</h2>
+          </div>
+          <!-- Filtros por categoria (na Parte II passam a filtrar a listagem com JavaScript) -->
+          <div class="filtros d-flex flex-wrap gap-2" id="filtros-categoria" role="group" aria-label="Filtrar por categoria">
+            <button type="button" class="btn btn-ghost active" data-categoria="todas">Todas</button>
+            <button type="button" class="btn btn-ghost" data-categoria="Reformer">Reformer</button>
+            <button type="button" class="btn btn-ghost" data-categoria="Mat">Mat</button>
+            <button type="button" class="btn btn-ghost" data-categoria="Barre">Barre</button>
+            <button type="button" class="btn btn-ghost" data-categoria="Privada">Privada</button>
+          </div>
+        </div>
+
+        <!-- Contentor da listagem: na Parte II os itens passam a ser criados com JS a partir de data/aulas.json -->
+        <div class="mb-4 row g-3 align-items-end">
+          <div class="col-md-7"><label class="form-label" for="pesquisa-aulas">Pesquisar aulas</label><input class="form-control" id="pesquisa-aulas" type="search" placeholder="Nome ou instrutora"></div>
+          <div class="col-md-5"><p class="mb-0" id="total-aulas" aria-live="polite"></p></div>
+        </div>
+        <div class="row g-4" id="lista-aulas" aria-live="polite"></div>
+        <div id="erro-aulas" role="alert"></div>
+      </div>
+    </section>
+
+    <!-- ================= HORÁRIO SEMANAL (Tabs Bootstrap) ================= -->
+    <section class="section section-creme" id="horario">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Ritmo semanal</span>
+          <h2 class="section-title">Horário da <span class="em">semana</span></h2>
+          <p class="section-sub">Escolhe um dia para veres as aulas. As turmas têm no máximo 8 pessoas, por isso convém marcar com antecedência.</p>
+        </div>
+        <ul class="nav nav-pills sched-tabs" id="tabs-horario" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" id="tab-seg" data-bs-toggle="pill" data-bs-target="#painel-seg" type="button" role="tab" aria-controls="painel-seg" aria-selected="true">Segunda</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-ter" data-bs-toggle="pill" data-bs-target="#painel-ter" type="button" role="tab" aria-controls="painel-ter" aria-selected="false">Terça</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-qua" data-bs-toggle="pill" data-bs-target="#painel-qua" type="button" role="tab" aria-controls="painel-qua" aria-selected="false">Quarta</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-qui" data-bs-toggle="pill" data-bs-target="#painel-qui" type="button" role="tab" aria-controls="painel-qui" aria-selected="false">Quinta</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-sex" data-bs-toggle="pill" data-bs-target="#painel-sex" type="button" role="tab" aria-controls="painel-sex" aria-selected="false">Sexta</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" id="tab-sab" data-bs-toggle="pill" data-bs-target="#painel-sab" type="button" role="tab" aria-controls="painel-sab" aria-selected="false">Sábado</button></li>
+        </ul>
+        <div class="tab-content" id="conteudo-horario">
+          <div class="tab-pane fade show active" id="painel-seg" role="tabpanel" aria-labelledby="tab-seg" tabindex="0">
+            <table class="timetable">
+              <thead><tr><th>Hora</th><th>Aula</th><th>Instrutora</th><th>Nível</th><th>Vagas</th><th></th></tr></thead>
+              <tbody>
+                <tr><td data-label="Hora" class="tt-time">7:30</td><td data-label="Aula" class="tt-class">Reformer Flow<span class="sub">Despertar</span></td><td data-label="Instrutora" class="tt-instr">Carolina Matos</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots low">3 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">12:30</td><td data-label="Aula" class="tt-class">Mat Essencial<span class="sub">Pausa de almoço</span></td><td data-label="Instrutora" class="tt-instr">Beatriz Lopes</td><td data-label="Nível">Iniciação</td><td data-label="Vagas"><span class="spots ok">6 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">18:30</td><td data-label="Aula" class="tt-class">Barre Sculpt<span class="sub">Com música</span></td><td data-label="Instrutora" class="tt-instr">Beatriz Lopes</td><td data-label="Nível">Intermédio</td><td data-label="Vagas"><span class="spots ok">5 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">19:45</td><td data-label="Aula" class="tt-class">Reformer Flow<span class="sub">Fim de dia</span></td><td data-label="Instrutora" class="tt-instr">Carolina Matos</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots full">Esgotada</span></td><td data-label="" class="tt-book"><a class="btn btn-ghost" href="marcar.html">Lista de espera</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="painel-ter" role="tabpanel" aria-labelledby="tab-ter" tabindex="0">
+            <table class="timetable">
+              <thead><tr><th>Hora</th><th>Aula</th><th>Instrutora</th><th>Nível</th><th>Vagas</th><th></th></tr></thead>
+              <tbody>
+                <tr><td data-label="Hora" class="tt-time">8:00</td><td data-label="Aula" class="tt-class">Mat Essencial<span class="sub">Manhã calma</span></td><td data-label="Instrutora" class="tt-instr">Beatriz Lopes</td><td data-label="Nível">Iniciação</td><td data-label="Vagas"><span class="spots ok">7 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">18:00</td><td data-label="Aula" class="tt-class">Reformer Flow<span class="sub">Intermédio</span></td><td data-label="Instrutora" class="tt-instr">Carolina Matos</td><td data-label="Nível">Intermédio</td><td data-label="Vagas"><span class="spots low">2 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">19:30</td><td data-label="Aula" class="tt-class">Barre Sculpt<span class="sub">Com música</span></td><td data-label="Instrutora" class="tt-instr">Beatriz Lopes</td><td data-label="Nível">Intermédio</td><td data-label="Vagas"><span class="spots ok">4 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="painel-qua" role="tabpanel" aria-labelledby="tab-qua" tabindex="0">
+            <table class="timetable">
+              <thead><tr><th>Hora</th><th>Aula</th><th>Instrutora</th><th>Nível</th><th>Vagas</th><th></th></tr></thead>
+              <tbody>
+                <tr><td data-label="Hora" class="tt-time">7:30</td><td data-label="Aula" class="tt-class">Reformer Flow<span class="sub">Despertar</span></td><td data-label="Instrutora" class="tt-instr">Carolina Matos</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots ok">4 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">12:30</td><td data-label="Aula" class="tt-class">Barre Sculpt<span class="sub">Express 30 min</span></td><td data-label="Instrutora" class="tt-instr">Beatriz Lopes</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots ok">6 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">18:30</td><td data-label="Aula" class="tt-class">Mat Essencial<span class="sub">Com acessórios</span></td><td data-label="Instrutora" class="tt-instr">Sofia Pereira</td><td data-label="Nível">Iniciação</td><td data-label="Vagas"><span class="spots low">3 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="painel-qui" role="tabpanel" aria-labelledby="tab-qui" tabindex="0">
+            <table class="timetable">
+              <thead><tr><th>Hora</th><th>Aula</th><th>Instrutora</th><th>Nível</th><th>Vagas</th><th></th></tr></thead>
+              <tbody>
+                <tr><td data-label="Hora" class="tt-time">8:00</td><td data-label="Aula" class="tt-class">Mat Essencial<span class="sub">Manhã calma</span></td><td data-label="Instrutora" class="tt-instr">Sofia Pereira</td><td data-label="Nível">Iniciação</td><td data-label="Vagas"><span class="spots ok">6 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">18:00</td><td data-label="Aula" class="tt-class">Barre Sculpt<span class="sub">Com música</span></td><td data-label="Instrutora" class="tt-instr">Beatriz Lopes</td><td data-label="Nível">Intermédio</td><td data-label="Vagas"><span class="spots full">Esgotada</span></td><td data-label="" class="tt-book"><a class="btn btn-ghost" href="marcar.html">Lista de espera</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">19:30</td><td data-label="Aula" class="tt-class">Reformer Flow<span class="sub">Fim de dia</span></td><td data-label="Instrutora" class="tt-instr">Carolina Matos</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots low">3 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="painel-sex" role="tabpanel" aria-labelledby="tab-sex" tabindex="0">
+            <table class="timetable">
+              <thead><tr><th>Hora</th><th>Aula</th><th>Instrutora</th><th>Nível</th><th>Vagas</th><th></th></tr></thead>
+              <tbody>
+                <tr><td data-label="Hora" class="tt-time">7:30</td><td data-label="Aula" class="tt-class">Reformer Flow<span class="sub">Despertar</span></td><td data-label="Instrutora" class="tt-instr">Carolina Matos</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots ok">5 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">18:00</td><td data-label="Aula" class="tt-class">Mat Essencial<span class="sub">Alongamento</span></td><td data-label="Instrutora" class="tt-instr">Sofia Pereira</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots ok">8 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tab-pane fade" id="painel-sab" role="tabpanel" aria-labelledby="tab-sab" tabindex="0">
+            <table class="timetable">
+              <thead><tr><th>Hora</th><th>Aula</th><th>Instrutora</th><th>Nível</th><th>Vagas</th><th></th></tr></thead>
+              <tbody>
+                <tr><td data-label="Hora" class="tt-time">9:30</td><td data-label="Aula" class="tt-class">Reformer Flow<span class="sub">Fim de semana</span></td><td data-label="Instrutora" class="tt-instr">Carolina Matos</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots low">2 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+                <tr><td data-label="Hora" class="tt-time">11:00</td><td data-label="Aula" class="tt-class">Barre Sculpt<span class="sub">Fim de semana</span></td><td data-label="Instrutora" class="tt-instr">Beatriz Lopes</td><td data-label="Nível">Todos os níveis</td><td data-label="Vagas"><span class="spots ok">4 vagas</span></td><td data-label="" class="tt-book"><a class="btn btn-outline-bordo" href="marcar.html">Marcar</a></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="sched-legend">
+          <span class="k"><span class="d" style="background: var(--bordo);"></span> Com vagas</span>
+          <span class="k"><span class="d" style="background: #B5762F;"></span> Quase cheia</span>
+          <span class="k"><span class="d" style="background: #9E3B44;"></span> Só lista de espera</span>
+        </div>
+      </div>
+    </section>
+
+
+
+  </main>
+  <!-- ================= RODAPÉ (comum a todas as páginas) ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="img/logo-aura-claro.png" alt="Aura Pilates Studio" style="height: 64px; width: auto;"></a>
+          <p class="footer-about">Estúdio boutique de pilates em Aveiro. Reformer, Mat e Barre em turmas pequenas, ao ritmo de cada corpo.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Pratica</h4>
+          <ul>
+            <li><a href="aulas.html">Tipos de aula</a></li>
+            <li><a href="aulas.html#horario">Horário semanal</a></li>
+            <li><a href="precario.html#planos">Preços</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Estúdio</h4>
+          <ul>
+            <li><a href="sobre.html">A nossa filosofia</a></li>
+            <li><a href="sobre.html#equipa">Equipa</a></li>
+            <li><a href="sobre.html#galeria">Galeria</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contactos</h4>
+          <ul>
+            <li>Rua das Marinhas, 12, Aveiro</li>
+            <li><a href="tel:+351234000000">234 000 000</a></li>
+            <li><a href="mailto:ola@aurapilates.pt">ola@aurapilates.pt</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Pilates Studio · Projeto académico de Programação Web. Template base: Lotus (uiCookies), Bootstrap 5.</p>
+        <p><a href="#">Voltar ao topo ↑</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+  <script src="js/aulas.js"></script>
+</body>
+</html>

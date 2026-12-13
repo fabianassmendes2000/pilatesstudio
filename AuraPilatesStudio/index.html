@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Início | Aura Pilates Studio</title>
+  <meta name="description" content="Aura Pilates Studio — Reformer, Mat Pilates e Barre em Aveiro. A primeira aula é grátis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Bootstrap 5 (incluído no template) -->
+  <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
+  <!-- CSS GLOBAL: comum a todas as páginas -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- CSS DOCUMENT: estilos só desta página -->
+  <style>
+    /* Destaques do hero: números */
+    .hero-meta .num { color: var(--bordo); }
+    /* Cartões de serviço da página inicial */
+    .servicos .class-card .media { aspect-ratio: 3 / 4; }
+    .servicos .class-card h3 { text-transform: uppercase; letter-spacing: .04em; }
+    .servicos .btn-link-arrow { color: var(--bordo); font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+    .value-cell .ic { color: var(--bordo); }
+  </style>
+</head>
+<body>
+  <!-- ================= NAVEGAÇÃO (comum a todas as páginas) ================= -->
+  <nav class="navbar navbar-expand-lg navbar-aura fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><img src="img/logo-aura.png" alt="Aura Pilates Studio — página inicial"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="aulas.html">Aulas</a></li>
+          <li class="nav-item"><a class="nav-link" href="precario.html">Preçário</a></li>
+        </ul>
+        <a class="btn btn-bordo ms-lg-4" href="marcar.html">Marcar aula</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="tag-free"><span class="dot">✦</span> A primeira aula é por nossa conta</span>
+            <!-- id para alterar o título dinamicamente na Parte II -->
+            <h1 id="hero-titulo">Move.<br>Respira.<span class="em">e floresce</span></h1>
+            <p class="lead" id="hero-texto">Um estúdio boutique de pilates no centro de Aveiro, com luz quente, turmas pequenas e instrutoras que sabem o teu nome. Vem ao teu ritmo.</p>
+            <div class="hero-actions">
+              <a class="btn btn-bordo btn-lg" href="marcar.html">Marcar aula <i class="bi bi-arrow-right"></i></a>
+              <a class="btn btn-ghost btn-lg" href="aulas.html">Ver aulas</a>
+            </div>
+            <div class="hero-meta">
+              <div class="stat"><div class="num">30+</div><div class="lbl">Aulas por semana</div></div>
+              <div class="stat"><div class="num">8</div><div class="lbl">Alunas por turma, no máximo</div></div>
+              <div class="stat"><div class="num">4,9</div><div class="lbl">Avaliação média</div></div>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="frame">
+              <img src="img/hero.jpg" width="1199" height="1312" fetchpriority="high"
+                   alt="Aluna a fazer um alongamento no reformer em frente ao logótipo iluminado do estúdio Aura">
+            </div>
+            <div class="hero-badge">
+              <span class="icon" aria-hidden="true"><i class="bi bi-heart"></i></span>
+              <div>
+                <div class="t">Todos os níveis</div>
+                <div class="s">Meias antiderrapantes e toalha incluídas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VALORES ================= -->
+    <section class="values-strip">
+      <div class="container">
+        <div class="row-vals">
+          <div class="value-cell"><span class="ic"><i class="bi bi-flower1 fs-3"></i></span><div><div class="tt">Abordagem holística</div><div class="ss">Corpo e mente em equilíbrio</div></div></div>
+          <div class="value-cell"><span class="ic"><i class="bi bi-people fs-3"></i></span><div><div class="tt">Turmas pequenas</div><div class="ss">Atenção a cada movimento</div></div></div>
+          <div class="value-cell"><span class="ic"><i class="bi bi-calendar-heart fs-3"></i></span><div><div class="tt">Horários flexíveis</div><div class="ss">Das 7h às 21h</div></div></div>
+          <div class="value-cell"><span class="ic"><i class="bi bi-award fs-3"></i></span><div><div class="tt">Instrutoras certificadas</div><div class="ss">Formação internacional</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVIÇOS ================= -->
+    <section class="section servicos">
+      <div class="container">
+        <div class="section-head centered">
+          <span class="eyebrow centered">Pratica · Evolui · Transforma</span>
+          <h2 class="section-title">Treina o corpo, <span class="em">eleva</span> a tua vida</h2>
+          <p class="section-sub">Três formas de praticar pilates, todas com o mesmo cuidado: técnica, respiração e um ambiente onde apetece voltar.</p>
+        </div>
+        <!-- Grelha Bootstrap (row / col) -->
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="class-card h-100">
+              <div class="media"><img src="img/aula-reformer.jpg" alt="Fila de reformers de madeira clara com estofo rosa" loading="lazy"></div>
+              <div class="body">
+                <h3>Reformer</h3>
+                <p>A máquina que dá resistência às molas: força, alongamento e alinhamento do corpo inteiro.</p>
+                <a class="btn-link-arrow" href="aula.html">Saber mais <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="class-card h-100">
+              <div class="media"><img src="img/aula-mat.jpg" class="foto-quente" alt="Aluna sentada num tapete de pilates numa sala clara" loading="lazy"></div>
+              <div class="body">
+                <h3>Mat Pilates</h3>
+                <p>O método clássico no tapete. Core, postura e respiração consciente, com acessórios.</p>
+                <a class="btn-link-arrow" href="aulas.html">Saber mais <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="class-card h-100">
+              <div class="media"><img src="img/aula-barre.jpg" class="foto-quente" alt="Alunas em quatro apoios a elevar a perna em tapetes cor-de-rosa" loading="lazy"></div>
+              <div class="body">
+                <h3>Barre</h3>
+                <p>Pilates, ballet e tonificação numa aula enérgica, sempre ao ritmo da música.</p>
+                <a class="btn-link-arrow" href="aulas.html">Saber mais <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAIXA BORDÔ ================= -->
+    <section class="faixa-bordo">
+      <div class="row g-0 align-items-stretch">
+        <div class="col-lg-5 d-flex align-items-center">
+          <div class="p-5 px-lg-5 mx-lg-4">
+            <span class="eyebrow">Começa hoje</span>
+            <h2>O teu corpo.<br>A tua respiração.<span class="em">o teu ritmo</span></h2>
+            <p class="mt-4 mb-4">Não precisas de ser perfeita.<br>Só precisas de começar.</p>
+            <a class="btn btn-creme btn-lg" href="marcar.html">Marcar sessão <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <img src="img/estudio.jpg" class="foto" alt="Receção do estúdio Aura com o logótipo iluminado e a sala de reformers ao fundo" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TESTEMUNHOS (Carousel Bootstrap) ================= -->
+    <section class="section testemunhos">
+      <div class="container">
+        <div class="section-head centered" style="margin-bottom: 2rem;">
+          <span class="eyebrow centered">Nas palavras delas</span>
+          <h2 class="section-title" style="color: var(--bordo-escuro);">A nossa comunidade</h2>
+        </div>
+        <div id="carouselTestemunhos" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="testi-card">
+                <div class="testi-stars" aria-label="5 em 5 estrelas">★★★★★</div>
+                <blockquote class="testi-quote">“Cheguei convencida de que era rígida demais para pilates. Três meses depois, as dores de costas desapareceram e esta é a hora mais calma da minha semana.”</blockquote>
+                <div class="testi-person"><img src="img/aluna-1.jpg" alt="Retrato de Marta Silva" loading="lazy"><div><div class="n">Marta Silva</div><div class="r">Reformer · aluna há 1 ano</div></div></div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="testi-card">
+                <div class="testi-stars" aria-label="5 em 5 estrelas">★★★★★</div>
+                <blockquote class="testi-quote">“As instrutoras corrigem cada detalhe sem nunca nos fazer sentir atrás. Sinto-me mais alinhada e mais confiante.”</blockquote>
+                <div class="testi-person"><img src="img/aluna-2.jpg" alt="Retrato de Inês Rodrigues" loading="lazy"><div><div class="n">Inês Rodrigues</div><div class="r">Mat Pilates</div></div></div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="testi-card">
+                <div class="testi-stars" aria-label="5 em 5 estrelas">★★★★★</div>
+                <blockquote class="testi-quote">“Vim pela recuperação de uma lesão e fiquei pelo ambiente. O Barre de quinta-feira é sagrado.”</blockquote>
+                <div class="testi-person"><img src="img/aluno-3.jpg" alt="Retrato de Tiago Ferreira" loading="lazy"><div><div class="n">Tiago Ferreira</div><div class="r">Barre · aluno há 2 anos</div></div></div>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselTestemunhos" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselTestemunhos" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Seguinte</span></button>
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselTestemunhos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Testemunho 1"></button>
+            <button type="button" data-bs-target="#carouselTestemunhos" data-bs-slide-to="1" aria-label="Testemunho 2"></button>
+            <button type="button" data-bs-target="#carouselTestemunhos" data-bs-slide-to="2" aria-label="Testemunho 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria de imagens com Carousel Bootstrap 5 -->
+    <section class="section section-creme" id="galeria-estudio">
+      <div class="container">
+        <div class="section-head centered"><span class="eyebrow centered">O nosso espaço</span><h2 class="section-title">Um espaço para <span class="em">te sentires bem</span></h2><p class="section-sub">Conhece o ambiente e os equipamentos do Aura Pilates Studio.</p></div>
+        <div id="carouselGaleria" class="carousel slide carousel-fade galeria-carousel" data-bs-ride="carousel" data-bs-interval="4500">
+          <div class="carousel-indicators"><button type="button" data-bs-target="#carouselGaleria" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Imagem 1"></button><button type="button" data-bs-target="#carouselGaleria" data-bs-slide-to="1" aria-label="Imagem 2"></button><button type="button" data-bs-target="#carouselGaleria" data-bs-slide-to="2" aria-label="Imagem 3"></button><button type="button" data-bs-target="#carouselGaleria" data-bs-slide-to="3" aria-label="Imagem 4"></button></div>
+          <div class="carousel-inner">
+            <div class="carousel-item active"><img src="img/estudio.jpg" class="d-block w-100" alt="Interior do estúdio de pilates"></div>
+            <div class="carousel-item"><img src="img/galeria-reformer.jpg" class="d-block w-100" alt="Equipamentos reformer no estúdio" loading="lazy"></div>
+            <div class="carousel-item"><img src="img/galeria-tapetes.jpg" class="d-block w-100" alt="Espaço e tapetes para pilates" loading="lazy"></div>
+            <div class="carousel-item"><img src="img/galeria-acessorios.jpg" class="d-block w-100" alt="Acessórios de pilates" loading="lazy"></div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselGaleria" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Anterior</span></button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselGaleria" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Seguinte</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ================= RODAPÉ (comum a todas as páginas) ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="img/logo-aura-claro.png" alt="Aura Pilates Studio" style="height: 64px; width: auto;"></a>
+          <p class="footer-about">Estúdio boutique de pilates em Aveiro. Reformer, Mat e Barre em turmas pequenas, ao ritmo de cada corpo.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Pratica</h4>
+          <ul>
+            <li><a href="aulas.html">Tipos de aula</a></li>
+            <li><a href="aulas.html#horario">Horário semanal</a></li>
+            <li><a href="precario.html#planos">Preços</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Estúdio</h4>
+          <ul>
+            <li><a href="sobre.html">A nossa filosofia</a></li>
+            <li><a href="sobre.html#equipa">Equipa</a></li>
+            <li><a href="sobre.html#galeria">Galeria</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contactos</h4>
+          <ul>
+            <li>Rua das Marinhas, 12, Aveiro</li>
+            <li><a href="tel:+351234000000">234 000 000</a></li>
+            <li><a href="mailto:aurapilatesaveiro@gmail.com">aurapilatesaveiro@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aura Pilates Studio · Projeto académico de Programação Web. Template base: Lotus (uiCookies), Bootstrap 5.</p>
+        <p><a href="#">Voltar ao topo ↑</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>
